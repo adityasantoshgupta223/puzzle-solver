@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>8 Puzzle Solver</title>
+
+    <link rel="stylesheet" href="puzzle.css">
+</head>
+
+<body>
+
+    <main class="main-layout">
+
+        <!-- Game Section -->
+        <section class="game-container">
+
+            <header class="game-header">
+                <div>
+                    <h1>8 Puzzle Challenge</h1>
+                    <p>Arrange the numbers in the correct order.</p>
+                </div>
+
+                <span class="status" id="gameStatus">READY</span>
+            </header>
+
+            <!-- Puzzle Board -->
+            <div class="box">
+
+                <div class="piece" id="1"><b>1</b></div>
+                <div class="piece" id="2"><b>2</b></div>
+                <div class="piece" id="3"><b>3</b></div>
+
+                <div class="piece" id="4"><b>4</b></div>
+                <div class="piece" id="5"><b>5</b></div>
+                <div class="piece" id="6"><b>6</b></div>
+
+                <div class="piece" id="7"><b>7</b></div>
+                <div class="piece" id="8"><b>8</b></div>
+
+                <div class="empty" id="9"></div>
+
+            </div>
+
+            <!-- Game Information -->
+            <div class="game-info">
+
+                <div>
+                    <span class="info-label">MOVES MADE</span>
+                    <strong id="movesMade">0</strong>
+                </div>
+
+                <div>
+                    <span class="info-label">BOARD SIZE</span>
+                    <strong>3 × 3</strong>
+                </div>
+
+            </div>
+
+            <!-- Game Buttons -->
+            <div class="game-actions">
+
+                <button id="shuffleBtn" class="secondary-btn">
+                    ⤨ Shuffle
+                </button>
+
+                <button id="solveBtn" class="primary-btn" disabled>
+                    Solve Puzzle
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Click an adjacent tile to move it into the empty space.
+            </p>
+
+        </section>
+
+
+        <!-- Solution Section -->
+        <section class="solution hidden" id="solutionCard">
+
+            <header class="solution-header">
+
+                <div>
+                    <span class="section-label">ALGORITHM OUTPUT</span>
+                    <h2>Solution Explorer</h2>
+                </div>
+
+                <button id="hideSolutionBtn" class="hide-btn">
+                    Hide −
+                </button>
+
+            </header>
+
+
+            <!-- Step Statistics -->
+            <div class="step-info">
+
+                <div class="stat-card">
+                    <span>CURRENT STEP</span>
+                    <strong id="currentStep">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>TOTAL MOVES</span>
+                    <strong id="totalSteps">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Current Move -->
+            <div class="move-display">
+
+                <span class="section-label">CURRENT OPERATION</span>
+
+                <h3 id="moveName">Initial State</h3>
+
+                <p id="moveDescription">
+                    Starting puzzle configuration.
+                </p>
+
+            </div>
+
+
+            <!-- Navigation Controls -->
+            <div class="controls">
+
+                <button id="prevBtn" disabled>
+                    ← Previous
+                </button>
+
+                <button id="playBtn">
+                    ▶ Auto Play
+                </button>
+
+                <button id="nextBtn">
+                    Next →
+                </button>
+
+            </div>
+
+
+            <!-- Execution Path -->
+            <div class="moves-section">
+
+                <h3>Execution Path</h3>
+
+                <div id="moveList"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+    <script src="../backend/solver.js"></script>
+    <script src="../backend/puzzle.js"></script>
+    <script src="../backend/game.js"></script>
+
+</body>
+
+</html>

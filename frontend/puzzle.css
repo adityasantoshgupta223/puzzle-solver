@@ -1,0 +1,598 @@
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #101827;
+    --card: #182438;
+    --card-light: #202f46;
+    --gold: #f5c542;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(255,255,255,0.09);
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+
+    background:
+        radial-gradient(circle at top, #263a57, transparent 55%),
+        var(--background);
+
+    color: var(--text);
+    padding: 35px 20px;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+
+    align-items: start;
+
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.game-container,
+.solution {
+    width: 100%;
+    min-width: 0;
+
+    background: rgba(24, 36, 56, 0.94);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 26px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+
+/* =================================
+   GAME HEADER
+================================= */
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 28px;
+}
+
+.game-header h1 {
+    font-size: 23px;
+}
+
+.game-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.status {
+    flex-shrink: 0;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(245,197,66,0.12);
+    color: var(--gold);
+}
+
+
+/* =================================
+   PUZZLE BOARD
+================================= */
+
+.box {
+    position: relative;
+
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+
+    margin: auto;
+
+    background: #111c2d;
+
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.piece,
+.empty {
+    position: absolute;
+
+    width: 33.3333%;
+    height: 33.3333%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 12px;
+
+    transition:
+        left 0.23s cubic-bezier(.2,.8,.2,1),
+        top 0.23s cubic-bezier(.2,.8,.2,1),
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.piece {
+    background: linear-gradient(145deg, #f8d875, #e6ad22);
+
+    color: #172033;
+
+    border: 5px solid #111c2d;
+
+    font-size: clamp(20px, 4vw, 32px);
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.piece:hover {
+    filter: brightness(1.12);
+    z-index: 2;
+}
+
+.piece:active {
+    transform: scale(0.94);
+}
+
+.piece b {
+    pointer-events: none;
+}
+
+.empty {
+    background: rgba(0,0,0,0.22);
+
+    border: 2px dashed rgba(255,255,255,0.12);
+
+    pointer-events: none;
+}
+
+
+/* =================================
+   GAME INFORMATION
+================================= */
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+
+    margin: 25px 0;
+}
+
+.game-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.game-info strong {
+    font-size: 20px;
+}
+
+
+/* =================================
+   GAME BUTTONS
+================================= */
+
+.game-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 13px 22px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: #172033;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #ffdc72;
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(245,197,66,0.2);
+}
+
+.secondary-btn {
+    background: var(--card-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #30435e;
+    transform: translateY(-2px);
+}
+
+.hint {
+    text-align: center;
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-top: 20px;
+}
+
+
+/* =================================
+   SOLUTION CARD
+================================= */
+
+.solution {
+    margin-top: 0;
+    max-height: 680px;
+    overflow-y: auto;
+
+    animation: appear 0.35s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.solution-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.solution-header h2 {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.section-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.hide-btn {
+    padding: 8px 12px;
+
+    background: var(--card-light);
+    color: var(--muted);
+
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.hide-btn:hover {
+    color: white;
+}
+
+
+/* =================================
+   STEP STATISTICS
+================================= */
+
+.step-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    padding: 15px;
+
+    background: var(--card-light);
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.stat-card span {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.stat-card strong {
+    font-size: 23px;
+    color: var(--gold);
+}
+
+
+/* =================================
+   CURRENT MOVE
+================================= */
+
+.move-display {
+    background: #111c2d;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 20px;
+}
+
+.move-display h3 {
+    color: var(--gold);
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.move-display p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   PLAYBACK CONTROLS
+================================= */
+
+.controls {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.controls button {
+    flex: 1;
+    min-width: 0;
+
+    padding: 11px 8px;
+
+    background: var(--card-light);
+    color: var(--text);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.controls button:hover:not(:disabled) {
+    background: #344968;
+}
+
+#playBtn {
+    background: var(--gold);
+    color: #172033;
+}
+
+#playBtn:hover:not(:disabled) {
+    background: #ffdc72;
+}
+
+
+/* =================================
+   EXECUTION PATH
+================================= */
+
+.moves-section {
+    margin-top: 25px;
+}
+
+.moves-section h3 {
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+#moveList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    max-height: 180px;
+    overflow-y: auto;
+
+    padding: 4px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #52647d transparent;
+}
+
+.move-item {
+    padding: 8px 12px;
+
+    background: var(--card-light);
+    color: var(--muted);
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.move-item.active {
+    background: var(--gold);
+    color: #172033;
+}
+
+.move-item.completed {
+    border: 1px solid rgba(245,197,66,0.5);
+    color: var(--gold);
+}
+
+
+/* =================================
+   RESPONSIVE: TABLETS
+================================= */
+
+@media (max-width: 900px) {
+
+    .main-layout {
+        gap: 15px;
+    }
+
+    .game-container,
+    .solution {
+        padding: 18px;
+    }
+
+    .game-header h1 {
+        font-size: 19px;
+    }
+
+    .game-header p {
+        font-size: 11px;
+    }
+
+    .game-info {
+        gap: 30px;
+    }
+
+    .game-actions {
+        gap: 8px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE: MOBILE
+================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px 12px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .game-container,
+    .solution {
+        padding: 20px;
+    }
+
+    .box {
+        width: min(100%, 320px);
+    }
+
+    .game-header h1 {
+        font-size: 20px;
+    }
+
+    .game-header p {
+        font-size: 12px;
+    }
+
+    .game-info {
+        gap: 45px;
+    }
+
+    .solution-header h2 {
+        font-size: 19px;
+    }
+
+    .controls {
+        gap: 6px;
+    }
+
+    .controls button {
+        font-size: 11px;
+        padding: 11px 5px;
+    }
+
+}
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
